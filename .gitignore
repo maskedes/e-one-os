@@ -1,0 +1,14 @@
+build/
+dist/
+*.o
+*.a
+*.so
+*.elf
+*.iso
+*.img
+*.bin
+*.map
+*.log
+.DS_Store
+.vscode/
+.idea/
