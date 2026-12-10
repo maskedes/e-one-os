@@ -1,18 +1,27 @@
 stages:
   - build
+  - verify
 
 kernel-build:
   stage: build
   image: ubuntu:24.04
   before_script:
     - apt-get update
-    - DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends make gcc-x86-64-linux-gnu binutils-x86-64-linux-gnu
+    - DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends cmake ninja-build gcc-x86-64-linux-gnu binutils-x86-64-linux-gnu
   script:
-    - make clean
-    - make kernel CC=x86_64-linux-gnu-gcc LD=x86_64-linux-gnu-ld
+    - cmake --preset x86_64 -DCMAKE_C_COMPILER=x86_64-linux-gnu-gcc
+    - cmake --build build --target kernel --verbose
     - file build/e-one-kernel.elf
+    - size build/e-one-kernel.elf
   artifacts:
     when: always
     expire_in: 14 days
     paths:
       - build/e-one-kernel.elf
+
+rust-core-check:
+  stage: verify
+  image: rust:1.85-bookworm
+  script:
+    - rustup target add x86_64-unknown-none
+    - cargo check --manifest-path rust/Cargo.toml --target x86_64-unknown-none
