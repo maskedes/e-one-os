@@ -7,9 +7,9 @@ kernel-build:
   image: ubuntu:24.04
   before_script:
     - apt-get update
-    - DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends cmake ninja-build gcc-x86-64-linux-gnu binutils-x86-64-linux-gnu
+    - DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends cmake ninja-build gcc binutils
   script:
-    - cmake --preset x86_64 -DCMAKE_C_COMPILER=x86_64-linux-gnu-gcc
+    - cmake --preset x86_64
     - cmake --build build --target kernel --verbose
     - file build/e-one-kernel.elf
     - size build/e-one-kernel.elf
